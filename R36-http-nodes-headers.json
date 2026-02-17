@@ -1,0 +1,91 @@
+[
+    {
+        "id": "922be19b8ffa55da",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 240,
+        "wires": [
+            [
+                "3dc20d0425d2435b"
+            ]
+        ]
+    },
+    {
+        "id": "94c574ef48e58406",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "20172736bbfe7183",
+        "type": "http request",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://httpbin.org/post",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 630,
+        "y": 240,
+        "wires": [
+            [
+                "94c574ef48e58406"
+            ]
+        ]
+    },
+    {
+        "id": "3dc20d0425d2435b",
+        "type": "function",
+        "z": "77e01b9dc51bf8b3",
+        "name": "function 1",
+        "func": "msg.payload = \"dati campione\";\nmsg.headers = {};\nmsg.headers['X-Auth-User'] = 'rossi';\nmsg.headers['X-Auth-Key'] = '******';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 240,
+        "wires": [
+            [
+                "20172736bbfe7183"
+            ]
+        ]
+    }
+]

@@ -1,0 +1,24 @@
+<html>
+<body>
+
+<input type="number" id="temp" placeholder="Temperatura">
+<button onclick="sendTemp()">Invia dato</button>
+
+<script>
+
+const ws = new WebSocket("ws://localhost:1880/ws/temp");
+
+
+ws.onopen = () => console.log("connessione ok");
+ws.onmessage = (msg) => console.log("msg: ", msg.data);
+ws.onerror = (err) => consoleerror("errore w: ", err);
+
+function sendTemp(){
+	const temp = document.getElementById("temp").value;
+	ws.send(temp);
+}
+
+</script>
+
+</body>
+</html>

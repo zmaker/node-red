@@ -1,0 +1,89 @@
+[
+    {
+        "id": "bcbce4193ea224af",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 300,
+        "wires": [
+            [
+                "a21ac075bd2f2869",
+                "f2839f4371a79f5a"
+            ]
+        ]
+    },
+    {
+        "id": "a21ac075bd2f2869",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "f2839f4371a79f5a",
+        "type": "trigger",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "op1": "",
+        "op2": "timeout alarm!",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "5",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 360,
+        "y": 380,
+        "wires": [
+            [
+                "1f700ac0a459dbac"
+            ]
+        ]
+    },
+    {
+        "id": "1f700ac0a459dbac",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 380,
+        "wires": []
+    }
+]

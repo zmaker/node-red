@@ -1,0 +1,98 @@
+[
+    {
+        "id": "2bddce46709d3bab",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c067c7c2cea51bcd",
+        "type": "html",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "property": "payload",
+        "outproperty": "payload",
+        "tag": "#firstHeading",
+        "ret": "text",
+        "as": "single",
+        "chr": "_",
+        "x": 470,
+        "y": 300,
+        "wires": [
+            [
+                "1edc68b56a7313b9"
+            ]
+        ]
+    },
+    {
+        "id": "10dd8240bcdc1e9e",
+        "type": "http request",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://it.wikipedia.org/wiki/Node-RED",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 290,
+        "y": 300,
+        "wires": [
+            [
+                "c067c7c2cea51bcd"
+            ]
+        ]
+    },
+    {
+        "id": "e6da5164024038bf",
+        "type": "inject",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 200,
+        "wires": [
+            [
+                "10dd8240bcdc1e9e"
+            ]
+        ]
+    },
+    {
+        "id": "1edc68b56a7313b9",
+        "type": "debug",
+        "z": "2bddce46709d3bab",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 320,
+        "wires": []
+    }
+]

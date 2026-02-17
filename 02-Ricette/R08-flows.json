@@ -1,0 +1,98 @@
+[
+    {
+        "id": "6154a4e4a284f122",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 260,
+        "wires": [
+            [
+                "3e4f25d0561ca237",
+                "990c1bb1e7f2f540"
+            ]
+        ]
+    },
+    {
+        "id": "3e4f25d0561ca237",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "990c1bb1e7f2f540",
+        "type": "trigger",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "op1": "reset",
+        "op2": "true",
+        "op1type": "str",
+        "op2type": "bool",
+        "duration": "2",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 360,
+        "y": 360,
+        "wires": [
+            [
+                "41ed6622e5e55065"
+            ]
+        ]
+    },
+    {
+        "id": "41ed6622e5e55065",
+        "type": "trigger",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "op1": "0",
+        "op2": "0",
+        "op1type": "num",
+        "op2type": "str",
+        "duration": "-2",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "reset",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 540,
+        "y": 360,
+        "wires": [
+            [
+                "3e4f25d0561ca237"
+            ]
+        ]
+    }
+]

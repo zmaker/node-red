@@ -1,0 +1,205 @@
+[
+    {
+        "id": "eb4cb08888fd89d0",
+        "type": "http request",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://it.wikipedia.org/wiki/Nikola_Tesla",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 430,
+        "y": 220,
+        "wires": [
+            [
+                "492aa42590826fbd"
+            ]
+        ]
+    },
+    {
+        "id": "f2fad8494f211972",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 220,
+        "wires": [
+            [
+                "eb4cb08888fd89d0"
+            ]
+        ]
+    },
+    {
+        "id": "06b7118644158c69",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "492aa42590826fbd",
+        "type": "html",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "property": "payload",
+        "outproperty": "payload",
+        "tag": ".mw-page-title-main",
+        "ret": "text",
+        "as": "single",
+        "chr": "_",
+        "x": 630,
+        "y": 220,
+        "wires": [
+            [
+                "06b7118644158c69"
+            ]
+        ]
+    },
+    {
+        "id": "ed4c393e59bfc052",
+        "type": "http request",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 430,
+        "y": 400,
+        "wires": [
+            [
+                "4bbd952ee7fb4072"
+            ]
+        ]
+    },
+    {
+        "id": "f830f9ee87f48055",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "https://it.wikipedia.org/wiki/Nikola_Tesla",
+        "payloadType": "str",
+        "x": 210,
+        "y": 320,
+        "wires": [
+            [
+                "3d80cb8a1356f81f"
+            ]
+        ]
+    },
+    {
+        "id": "d2b24a9a38310dd8",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "4bbd952ee7fb4072",
+        "type": "html",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "property": "payload",
+        "outproperty": "payload",
+        "tag": ".mw-page-title-main",
+        "ret": "text",
+        "as": "single",
+        "chr": "_",
+        "x": 630,
+        "y": 400,
+        "wires": [
+            [
+                "d2b24a9a38310dd8"
+            ]
+        ]
+    },
+    {
+        "id": "3d80cb8a1356f81f",
+        "type": "change",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "url",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 410,
+        "y": 320,
+        "wires": [
+            [
+                "ed4c393e59bfc052"
+            ]
+        ]
+    }
+]

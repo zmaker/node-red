@@ -1,0 +1,123 @@
+[
+    {
+        "id": "77e01b9dc51bf8b3",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9db755c517bf7219",
+        "type": "xml",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "property": "payload",
+        "attr": "",
+        "chr": "",
+        "x": 330,
+        "y": 240,
+        "wires": [
+            [
+                "e37f0551e550fd49",
+                "62b7d74a09a1dab0",
+                "5048ce37e191ec26"
+            ]
+        ]
+    },
+    {
+        "id": "aaa46430b0b0dd4e",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "<persona> \t<nome>Mario</nome> \t<eta>27</eta> \t<citta>Napoli</citta> </persona>",
+        "payloadType": "str",
+        "x": 130,
+        "y": 240,
+        "wires": [
+            [
+                "9db755c517bf7219"
+            ]
+        ]
+    },
+    {
+        "id": "e37f0551e550fd49",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "62b7d74a09a1dab0",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload.persona.nome",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "5048ce37e191ec26",
+        "type": "xml",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "property": "payload",
+        "attr": "",
+        "chr": "",
+        "x": 330,
+        "y": 420,
+        "wires": [
+            [
+                "0bad8ab720130dd7"
+            ]
+        ]
+    },
+    {
+        "id": "0bad8ab720130dd7",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 530,
+        "y": 420,
+        "wires": []
+    }
+]

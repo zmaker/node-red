@@ -1,0 +1,83 @@
+[
+    {
+        "id": "fb61fa62213cdc2e",
+        "type": "websocket out",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "server": "",
+        "client": "eb8e6f60efd9df95",
+        "x": 500,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "a02eae75bea9630f",
+        "type": "websocket in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "server": "",
+        "client": "eb8e6f60efd9df95",
+        "x": 300,
+        "y": 340,
+        "wires": [
+            [
+                "f5eedb8d5e9583b7"
+            ]
+        ]
+    },
+    {
+        "id": "cc7953d03162e1e7",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Hello WS!",
+        "payloadType": "str",
+        "x": 260,
+        "y": 260,
+        "wires": [
+            [
+                "fb61fa62213cdc2e"
+            ]
+        ]
+    },
+    {
+        "id": "f5eedb8d5e9583b7",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "eb8e6f60efd9df95",
+        "type": "websocket-client",
+        "path": "wss://ws.ifelse.io/",
+        "tls": "",
+        "wholemsg": "false",
+        "hb": "0",
+        "subprotocol": "",
+        "headers": []
+    }
+]

@@ -1,0 +1,130 @@
+[
+    {
+        "id": "ad7e4d493b21f255",
+        "type": "inject",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 200,
+        "wires": [
+            [
+                "215c26e784d20f0f"
+            ]
+        ]
+    },
+    {
+        "id": "215c26e784d20f0f",
+        "type": "change",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "ora_corrente",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 460,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "83e8f0484bc04a77",
+        "type": "http in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "url": "/time",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 220,
+        "y": 320,
+        "wires": [
+            [
+                "9099f8d377f5ebf8"
+            ]
+        ]
+    },
+    {
+        "id": "f8cfb3692276b9cc",
+        "type": "http response",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 730,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "9099f8d377f5ebf8",
+        "type": "change",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "now",
+                "pt": "msg",
+                "to": "ora_corrente",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 410,
+        "y": 320,
+        "wires": [
+            [
+                "6c166231b45bfaf0"
+            ]
+        ]
+    },
+    {
+        "id": "6c166231b45bfaf0",
+        "type": "template",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<html>\n    <body>\n        <h1>Ts: {{ now }}</h1>\n    </body>\n</html>",
+        "output": "str",
+        "x": 580,
+        "y": 320,
+        "wires": [
+            [
+                "f8cfb3692276b9cc"
+            ]
+        ]
+    }
+]

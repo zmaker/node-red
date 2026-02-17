@@ -1,0 +1,112 @@
+[
+    {
+        "id": "e8af826590680748",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[1.23, 3.45, 5.34, 7.89, 9.99]",
+        "payloadType": "json",
+        "x": 190,
+        "y": 220,
+        "wires": [
+            [
+                "79cd197be757583b"
+            ]
+        ]
+    },
+    {
+        "id": "e47cb2c04e0178b8",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "79cd197be757583b",
+        "type": "split",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 330,
+        "y": 220,
+        "wires": [
+            [
+                "aa2dcb1497c78431"
+            ]
+        ]
+    },
+    {
+        "id": "aa2dcb1497c78431",
+        "type": "range",
+        "z": "77e01b9dc51bf8b3",
+        "minin": "0",
+        "maxin": "10",
+        "minout": "0",
+        "maxout": "10",
+        "action": "scale",
+        "round": true,
+        "property": "payload",
+        "name": "",
+        "x": 470,
+        "y": 220,
+        "wires": [
+            [
+                "7a75aa5e90025c44"
+            ]
+        ]
+    },
+    {
+        "id": "7a75aa5e90025c44",
+        "type": "join",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "mode": "auto",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": "false",
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "x": 610,
+        "y": 220,
+        "wires": [
+            [
+                "e47cb2c04e0178b8"
+            ]
+        ]
+    }
+]

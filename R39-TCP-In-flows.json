@@ -1,0 +1,41 @@
+[
+    {
+        "id": "3892085fa92fc697",
+        "type": "tcp in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "server": "server",
+        "host": "",
+        "port": "1234",
+        "datamode": "stream",
+        "datatype": "utf8",
+        "newline": "\\n",
+        "topic": "",
+        "trim": false,
+        "base64": false,
+        "tls": "",
+        "x": 240,
+        "y": 240,
+        "wires": [
+            [
+                "38144b7b3296c143"
+            ]
+        ]
+    },
+    {
+        "id": "38144b7b3296c143",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 240,
+        "wires": []
+    }
+]

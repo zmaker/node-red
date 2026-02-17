@@ -1,0 +1,96 @@
+[
+    {
+        "id": "12f0bbaf9e552d94",
+        "type": "http in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "url": "/service1",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 300,
+        "y": 300,
+        "wires": [
+            [
+                "01f740c8533376fb"
+            ]
+        ]
+    },
+    {
+        "id": "b3a39f01dba2da4f",
+        "type": "http response",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 810,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "01f740c8533376fb",
+        "type": "template",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<html>\n    <body>\n        <h1>{{payload}}</h1>\n    </body>\n</html> ",
+        "output": "str",
+        "x": 560,
+        "y": 300,
+        "wires": [
+            [
+                "b3a39f01dba2da4f"
+            ]
+        ]
+    },
+    {
+        "id": "c619a877a63c727e",
+        "type": "http in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "url": "/service2",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 300,
+        "y": 420,
+        "wires": [
+            [
+                "015fb97d440b17d2"
+            ]
+        ]
+    },
+    {
+        "id": "f8e5dd59292bf5ee",
+        "type": "http response",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 810,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "015fb97d440b17d2",
+        "type": "template",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<html>\n    <body>\n        <h1>Ciao, {{ payload.nome }}</h1>\n    </body>\n</html> ",
+        "output": "str",
+        "x": 560,
+        "y": 420,
+        "wires": [
+            [
+                "f8e5dd59292bf5ee"
+            ]
+        ]
+    }
+]

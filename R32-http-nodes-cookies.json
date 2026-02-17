@@ -1,0 +1,184 @@
+[
+    {
+        "id": "1589ca5839dd15c7",
+        "type": "http in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "url": "/home",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 280,
+        "y": 340,
+        "wires": [
+            [
+                "3a91819b66eeaa58"
+            ]
+        ]
+    },
+    {
+        "id": "612d90cb6859c5bc",
+        "type": "http in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "url": "/home/add",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 300,
+        "y": 420,
+        "wires": [
+            [
+                "cad95f4b3fc94a15"
+            ]
+        ]
+    },
+    {
+        "id": "b078ceb726b78b8e",
+        "type": "http in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "url": "/home/clear",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 300,
+        "y": 500,
+        "wires": [
+            [
+                "81d352c693f3fa9c"
+            ]
+        ]
+    },
+    {
+        "id": "ba661da4a7336ecf",
+        "type": "http response",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 930,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "3a91819b66eeaa58",
+        "type": "function",
+        "z": "77e01b9dc51bf8b3",
+        "name": "function 1",
+        "func": "msg.payload = JSON.stringify(msg.req.cookies, null, 4);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 340,
+        "wires": [
+            [
+                "e63772d8a1d787cf"
+            ]
+        ]
+    },
+    {
+        "id": "e63772d8a1d787cf",
+        "type": "template",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<html>\n    <body>\n        <h1>Cookies</h1>\n        <p><a href=\"home/add\">add cookie</a></p>\n        <p><a href=\"home/clear\">remove cookie</a></p>\n        <p>{{payload}}</p>\n    </body>\n</html>",
+        "output": "str",
+        "x": 640,
+        "y": 340,
+        "wires": [
+            [
+                "ba661da4a7336ecf"
+            ]
+        ]
+    },
+    {
+        "id": "cad95f4b3fc94a15",
+        "type": "function",
+        "z": "77e01b9dc51bf8b3",
+        "name": "function 2",
+        "func": "msg.cookies = {};\nmsg.cookies[\"user-login\"] = Date.now();\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 420,
+        "wires": [
+            [
+                "72a446cc81013e86"
+            ]
+        ]
+    },
+    {
+        "id": "81d352c693f3fa9c",
+        "type": "function",
+        "z": "77e01b9dc51bf8b3",
+        "name": "function 3",
+        "func": "msg.cookies = {};\nmsg.cookies[\"user-login\"] = null;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 500,
+        "wires": [
+            [
+                "72a446cc81013e86"
+            ]
+        ]
+    },
+    {
+        "id": "72a446cc81013e86",
+        "type": "change",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "statusCode",
+                "pt": "msg",
+                "to": "302",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.location",
+                "pt": "msg",
+                "to": "/home",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 700,
+        "y": 420,
+        "wires": [
+            [
+                "ba661da4a7336ecf"
+            ]
+        ]
+    }
+]

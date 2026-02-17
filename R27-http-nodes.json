@@ -1,0 +1,151 @@
+[
+    {
+        "id": "f8cbc7e71fa2d1ea",
+        "type": "http in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "url": "/showh",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 190,
+        "y": 220,
+        "wires": [
+            [
+                "84dbdbd9b44bb950"
+            ]
+        ]
+    },
+    {
+        "id": "3b5c62ccc885f9da",
+        "type": "http response",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 650,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "84dbdbd9b44bb950",
+        "type": "template",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<html>\n    <body>\n        <p>user agent: {{req.headers.user-agent}}</p>\n        <p>host: {{req.headers.host}}</p>\n        <p>conn: {{req.headers.connection}}</p>\n    </body>\n</html>",
+        "output": "str",
+        "x": 420,
+        "y": 220,
+        "wires": [
+            [
+                "3b5c62ccc885f9da"
+            ]
+        ]
+    },
+    {
+        "id": "749eb272ae8819c5",
+        "type": "http in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "url": "/temp",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 340,
+        "wires": [
+            [
+                "83f8a4224466f60e"
+            ]
+        ]
+    },
+    {
+        "id": "219784f757bc0d11",
+        "type": "http response",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 730,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "83f8a4224466f60e",
+        "type": "function",
+        "z": "2bddce46709d3bab",
+        "name": "function 1",
+        "func": "let temp = msg.req.query.temp;\nmsg.payload = temp;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 340,
+        "wires": [
+            [
+                "c1af6d04c7e7483f",
+                "af1c51f9288d2771",
+                "fd6bd3bbcfe5f96f"
+            ]
+        ]
+    },
+    {
+        "id": "c1af6d04c7e7483f",
+        "type": "debug",
+        "z": "2bddce46709d3bab",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "af1c51f9288d2771",
+        "type": "file",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "filename": "C:\\Users\\paolo\\Desktop\\temperature.txt",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 700,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fd6bd3bbcfe5f96f",
+        "type": "template",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<html>\n    <body>\n        <h1>Temp: {{payload}}: salvata su file!</h1>\n    </body>\n</html>",
+        "output": "str",
+        "x": 560,
+        "y": 480,
+        "wires": [
+            [
+                "219784f757bc0d11"
+            ]
+        ]
+    }
+]

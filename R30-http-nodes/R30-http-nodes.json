@@ -1,0 +1,166 @@
+[
+    {
+        "id": "9028b1d0de2c38e2",
+        "type": "http in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "url": "/getpage",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 300,
+        "wires": [
+            [
+                "5997cc948bc9b7f8"
+            ]
+        ]
+    },
+    {
+        "id": "7ea0616f1977fd99",
+        "type": "http response",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 710,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "71cc4556f0e086dd",
+        "type": "change",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.content-type",
+                "pt": "msg",
+                "to": "text/html",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 440,
+        "y": 380,
+        "wires": [
+            [
+                "7ea0616f1977fd99"
+            ]
+        ]
+    },
+    {
+        "id": "5997cc948bc9b7f8",
+        "type": "file in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "filename": "C:\\Users\\paolo\\Desktop\\index.html",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 420,
+        "y": 300,
+        "wires": [
+            [
+                "71cc4556f0e086dd"
+            ]
+        ]
+    },
+    {
+        "id": "b8d5346e2a67a74d",
+        "type": "http in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "url": "/getimage",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 480,
+        "wires": [
+            [
+                "e0f9570a7a0fdb28"
+            ]
+        ]
+    },
+    {
+        "id": "2eb6d964de4c0d1c",
+        "type": "http response",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 710,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "705d6afe87ebc46c",
+        "type": "change",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.content-type",
+                "pt": "msg",
+                "to": "image/png",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 440,
+        "y": 560,
+        "wires": [
+            [
+                "2eb6d964de4c0d1c"
+            ]
+        ]
+    },
+    {
+        "id": "e0f9570a7a0fdb28",
+        "type": "file in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "filename": "C:\\Users\\paolo\\Desktop\\nodered.png",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 430,
+        "y": 480,
+        "wires": [
+            [
+                "705d6afe87ebc46c"
+            ]
+        ]
+    }
+]

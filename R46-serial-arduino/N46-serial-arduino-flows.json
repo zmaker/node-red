@@ -1,0 +1,120 @@
+[
+    {
+        "id": "1c9edd579ab51765",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "c6104e803934fbb7",
+        "type": "serial in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "serial": "2825f2b73d502082",
+        "x": 230,
+        "y": 280,
+        "wires": [
+            [
+                "1c9edd579ab51765"
+            ]
+        ]
+    },
+    {
+        "id": "324b1d9a69e77ea3",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "ON",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "a",
+        "payloadType": "str",
+        "x": 230,
+        "y": 400,
+        "wires": [
+            [
+                "0ba0ff78f406f137"
+            ]
+        ]
+    },
+    {
+        "id": "ad815f0e40d919da",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "OFF",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "s",
+        "payloadType": "str",
+        "x": 230,
+        "y": 460,
+        "wires": [
+            [
+                "0ba0ff78f406f137"
+            ]
+        ]
+    },
+    {
+        "id": "0ba0ff78f406f137",
+        "type": "serial out",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "serial": "2825f2b73d502082",
+        "x": 460,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "2825f2b73d502082",
+        "type": "serial-port",
+        "name": "arduino",
+        "serialport": "COM5",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    }
+]

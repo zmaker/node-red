@@ -1,0 +1,82 @@
+[
+    {
+        "id": "b55a0fd550a38999",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Hello UDP",
+        "payloadType": "str",
+        "x": 320,
+        "y": 160,
+        "wires": [
+            [
+                "c1bc1729c8f2cc76"
+            ]
+        ]
+    },
+    {
+        "id": "c5e3bd1c0124b2d5",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "c1bc1729c8f2cc76",
+        "type": "udp out",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "addr": "127.0.0.1",
+        "iface": "",
+        "port": "2345",
+        "ipv": "udp4",
+        "outport": "",
+        "base64": false,
+        "multicast": "false",
+        "x": 570,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "d6be8dd19a7649af",
+        "type": "udp in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "iface": "",
+        "port": "2345",
+        "ipv": "udp4",
+        "multicast": "false",
+        "group": "",
+        "datatype": "utf8",
+        "x": 320,
+        "y": 240,
+        "wires": [
+            [
+                "c5e3bd1c0124b2d5"
+            ]
+        ]
+    }
+]

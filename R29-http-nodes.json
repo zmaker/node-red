@@ -1,0 +1,83 @@
+[
+    {
+        "id": "667469e33259516e",
+        "type": "http in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "url": "/hello-json",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 340,
+        "wires": [
+            [
+                "ccab3eb53c665a4e"
+            ]
+        ]
+    },
+    {
+        "id": "c64d9f9244254401",
+        "type": "http response",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 790,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "ccab3eb53c665a4e",
+        "type": "template",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "{ \"saluto\": \"hello world!\" }",
+        "output": "str",
+        "x": 380,
+        "y": 340,
+        "wires": [
+            [
+                "7864be3f8066f2b6"
+            ]
+        ]
+    },
+    {
+        "id": "7864be3f8066f2b6",
+        "type": "change",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.content-type",
+                "pt": "msg",
+                "to": "application/json",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 600,
+        "y": 340,
+        "wires": [
+            [
+                "c64d9f9244254401"
+            ]
+        ]
+    }
+]

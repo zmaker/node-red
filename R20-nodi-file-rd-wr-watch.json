@@ -1,0 +1,330 @@
+[
+    {
+        "id": "e92d317d8748679c",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a94e432b6d4e7927",
+        "type": "inject",
+        "z": "e92d317d8748679c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 1060,
+        "wires": [
+            [
+                "97319fdbc6d2f917"
+            ]
+        ]
+    },
+    {
+        "id": "97319fdbc6d2f917",
+        "type": "function",
+        "z": "e92d317d8748679c",
+        "name": "function 1",
+        "func": "let count = flow.get(\"count\") || 0;\ncount += 1; \nflow.set(\"count\", count);\nmsg.payload = count;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 1060,
+        "wires": [
+            [
+                "6c58527dd7721255"
+            ]
+        ]
+    },
+    {
+        "id": "6c58527dd7721255",
+        "type": "debug",
+        "z": "e92d317d8748679c",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "1b1cd170e41164ad",
+        "type": "inject",
+        "z": "e92d317d8748679c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 1140,
+        "wires": [
+            [
+                "b9e51335628c3b5a"
+            ]
+        ]
+    },
+    {
+        "id": "b9e51335628c3b5a",
+        "type": "function",
+        "z": "e92d317d8748679c",
+        "name": "function 2",
+        "func": "flow.set(\"count\", 0);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 1140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a68106ec156b43f2",
+        "type": "file",
+        "z": "e92d317d8748679c",
+        "name": "",
+        "filename": "C:\\Users\\paolo\\Desktop\\testnode01.txt",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 530,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f89ee4cc0a0153e8",
+        "type": "inject",
+        "z": "e92d317d8748679c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 300,
+        "wires": [
+            [
+                "a68106ec156b43f2"
+            ]
+        ]
+    },
+    {
+        "id": "ae4e5bab1a8f7976",
+        "type": "function",
+        "z": "e92d317d8748679c",
+        "name": "function 3",
+        "func": "msg.payload = \"t: \" + msg.payload + \" ms.\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 360,
+        "wires": [
+            [
+                "332dadb255d8af8a"
+            ]
+        ]
+    },
+    {
+        "id": "332dadb255d8af8a",
+        "type": "file",
+        "z": "e92d317d8748679c",
+        "name": "",
+        "filename": "C:\\Users\\paolo\\Desktop\\testnode02.txt",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 610,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ce05c71086ac8064",
+        "type": "inject",
+        "z": "e92d317d8748679c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 360,
+        "wires": [
+            [
+                "ae4e5bab1a8f7976"
+            ]
+        ]
+    },
+    {
+        "id": "cb95b6fba6ac0996",
+        "type": "file in",
+        "z": "e92d317d8748679c",
+        "name": "",
+        "filename": "C:\\Users\\paolo\\Desktop\\testnode02.txt",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 410,
+        "y": 460,
+        "wires": [
+            [
+                "bdc022a4b211dc65"
+            ]
+        ]
+    },
+    {
+        "id": "5e90ebb94202bd43",
+        "type": "inject",
+        "z": "e92d317d8748679c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 460,
+        "wires": [
+            [
+                "cb95b6fba6ac0996"
+            ]
+        ]
+    },
+    {
+        "id": "bdc022a4b211dc65",
+        "type": "debug",
+        "z": "e92d317d8748679c",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "dd2f3bd897b7f52d",
+        "type": "watch",
+        "z": "e92d317d8748679c",
+        "name": "",
+        "files": "C:\\Users\\paolo\\Desktop\\testnode02.txt",
+        "recursive": "",
+        "x": 230,
+        "y": 560,
+        "wires": [
+            [
+                "81762c43cac332fc"
+            ]
+        ]
+    },
+    {
+        "id": "81762c43cac332fc",
+        "type": "debug",
+        "z": "e92d317d8748679c",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 560,
+        "wires": []
+    }
+]

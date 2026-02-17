@@ -1,0 +1,121 @@
+[
+    {
+        "id": "5c33a8eab5c4ea03",
+        "type": "websocket in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "server": "28799d8f1f3e75d2",
+        "client": "",
+        "x": 290,
+        "y": 260,
+        "wires": [
+            [
+                "35fdd05cd063950c"
+            ]
+        ]
+    },
+    {
+        "id": "35fdd05cd063950c",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "a0bb1270a5b04994",
+        "type": "http in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "url": "/ws/test",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 250,
+        "y": 360,
+        "wires": [
+            [
+                "1f8da5176503c8da"
+            ]
+        ]
+    },
+    {
+        "id": "1f8da5176503c8da",
+        "type": "file in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "filename": "C:\\Users\\paolo\\Desktop\\ws.html",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 510,
+        "y": 360,
+        "wires": [
+            [
+                "b8cb657953d4446a"
+            ]
+        ]
+    },
+    {
+        "id": "b8cb657953d4446a",
+        "type": "change",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.content-type",
+                "pt": "msg",
+                "to": "text/html",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 480,
+        "y": 440,
+        "wires": [
+            [
+                "f31915b3560717bb"
+            ]
+        ]
+    },
+    {
+        "id": "f31915b3560717bb",
+        "type": "http response",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 690,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "28799d8f1f3e75d2",
+        "type": "websocket-listener",
+        "path": "/ws/temp",
+        "wholemsg": "false"
+    }
+]

@@ -1,0 +1,121 @@
+[
+    {
+        "id": "77e01b9dc51bf8b3",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4ccea64f636a13fd",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 220,
+        "wires": [
+            [
+                "15d4976390648d50"
+            ]
+        ]
+    },
+    {
+        "id": "30d9f332a471952e",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "15d4976390648d50",
+        "type": "file in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "filename": "C:\\Users\\paolo\\Desktop\\yaml1.txt",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 420,
+        "y": 220,
+        "wires": [
+            [
+                "854bab677445057c"
+            ]
+        ]
+    },
+    {
+        "id": "854bab677445057c",
+        "type": "yaml",
+        "z": "77e01b9dc51bf8b3",
+        "property": "payload",
+        "name": "",
+        "x": 650,
+        "y": 220,
+        "wires": [
+            [
+                "30d9f332a471952e",
+                "b5db6dc79f40d501"
+            ]
+        ]
+    },
+    {
+        "id": "b5db6dc79f40d501",
+        "type": "yaml",
+        "z": "77e01b9dc51bf8b3",
+        "property": "payload",
+        "name": "",
+        "x": 570,
+        "y": 340,
+        "wires": [
+            [
+                "54c663bb1e8c0637"
+            ]
+        ]
+    },
+    {
+        "id": "54c663bb1e8c0637",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 340,
+        "wires": []
+    }
+]

@@ -1,0 +1,143 @@
+[
+    {
+        "id": "b880d0bf477a91e9",
+        "type": "http in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "url": "/hello",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 220,
+        "wires": [
+            [
+                "ef7b95fb6d2ccbbf"
+            ]
+        ]
+    },
+    {
+        "id": "7afca365c39e885d",
+        "type": "http response",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 590,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "ef7b95fb6d2ccbbf",
+        "type": "template",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<html>\n    <head>\n        <title>Hello NR</title>\n    </head>\n    <body>\n        <h1>Hello World!</h1>\n    </body>\n</html>",
+        "output": "str",
+        "x": 380,
+        "y": 220,
+        "wires": [
+            [
+                "7afca365c39e885d"
+            ]
+        ]
+    },
+    {
+        "id": "67016ef3ddd5f81d",
+        "type": "http in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "url": "/saluto",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 190,
+        "y": 300,
+        "wires": [
+            [
+                "eb51fd93269eabc1"
+            ]
+        ]
+    },
+    {
+        "id": "fcdf4a10b702898c",
+        "type": "http response",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 590,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "eb51fd93269eabc1",
+        "type": "template",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<html>\n    <head>\n        <title>Hello NR</title>\n    </head>\n    <body>\n        <h1>Hello {{req.query.nome}}!</h1>\n        <p>t: {{req.query.temp}}</p>\n    </body>\n</html>",
+        "output": "str",
+        "x": 380,
+        "y": 300,
+        "wires": [
+            [
+                "fcdf4a10b702898c"
+            ]
+        ]
+    },
+    {
+        "id": "e53cad225edad95f",
+        "type": "http in",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "url": "/saluto2/:nome/:temp",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 230,
+        "y": 380,
+        "wires": [
+            [
+                "1282bebda174a933"
+            ]
+        ]
+    },
+    {
+        "id": "7e1d73b8e053a979",
+        "type": "http response",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 590,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "1282bebda174a933",
+        "type": "template",
+        "z": "2bddce46709d3bab",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<html>\n    <head>\n        <title>Hello NR</title>\n    </head>\n    <body>\n        <h1>Hello {{req.params.nome}}!</h1>\n        <h1>t {{req.params.temp}}!</h1>\n    </body>\n</html>",
+        "output": "str",
+        "x": 440,
+        "y": 380,
+        "wires": [
+            [
+                "7e1d73b8e053a979"
+            ]
+        ]
+    }
+]

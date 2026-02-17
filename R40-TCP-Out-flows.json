@@ -1,0 +1,60 @@
+[
+    {
+        "id": "f95ed8934e06a2af",
+        "type": "tcp out",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "host": "",
+        "port": "",
+        "beserver": "reply",
+        "base64": false,
+        "end": false,
+        "tls": "",
+        "x": 650,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "7e52095be326aa92",
+        "type": "tcp in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "server": "server",
+        "host": "",
+        "port": "1235",
+        "datamode": "stream",
+        "datatype": "utf8",
+        "newline": "\\n",
+        "topic": "",
+        "trim": false,
+        "base64": false,
+        "tls": "",
+        "x": 260,
+        "y": 300,
+        "wires": [
+            [
+                "85c1448e50943370"
+            ]
+        ]
+    },
+    {
+        "id": "85c1448e50943370",
+        "type": "function",
+        "z": "77e01b9dc51bf8b3",
+        "name": "function 1",
+        "func": "msg.payload = \"Hello TCP from nodered\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 300,
+        "wires": [
+            [
+                "f95ed8934e06a2af"
+            ]
+        ]
+    }
+]

@@ -1,0 +1,226 @@
+[
+    {
+        "id": "8de18453ad19db13",
+        "type": "catch",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "scope": [
+            "cf86a9bb164840d7"
+        ],
+        "uncaught": false,
+        "x": 210,
+        "y": 200,
+        "wires": [
+            [
+                "b0cb45f266de62c3",
+                "c35b967547c5841a"
+            ]
+        ]
+    },
+    {
+        "id": "75684706a5951ce6",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 240,
+        "y": 120,
+        "wires": [
+            [
+                "cf86a9bb164840d7"
+            ]
+        ]
+    },
+    {
+        "id": "cf86a9bb164840d7",
+        "type": "function",
+        "z": "77e01b9dc51bf8b3",
+        "name": "function 1",
+        "func": "node.error(\"my error message\", msg);",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b0cb45f266de62c3",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "c35b967547c5841a",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "error",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "422d9d54f2622619",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 400,
+        "wires": [
+            [
+                "2671af6b091ad173"
+            ]
+        ]
+    },
+    {
+        "id": "5a641605680466b1",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "2671af6b091ad173",
+        "type": "function",
+        "z": "77e01b9dc51bf8b3",
+        "name": "function 2",
+        "func": "if (Math.random() < 0.5) {\n    node.error(\"errore funzione\", msg);\n} else {\n    return msg;\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 400,
+        "wires": [
+            [
+                "5a641605680466b1"
+            ]
+        ]
+    },
+    {
+        "id": "6e9e1a54767847c2",
+        "type": "catch",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "scope": [
+            "2671af6b091ad173"
+        ],
+        "uncaught": false,
+        "x": 170,
+        "y": 480,
+        "wires": [
+            [
+                "0c6228504d9f2c12",
+                "cf22cecee3515de5"
+            ]
+        ]
+    },
+    {
+        "id": "0c6228504d9f2c12",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "error",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "cf22cecee3515de5",
+        "type": "delay",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 360,
+        "y": 480,
+        "wires": [
+            [
+                "2671af6b091ad173"
+            ]
+        ]
+    }
+]

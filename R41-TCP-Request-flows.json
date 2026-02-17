@@ -1,0 +1,108 @@
+[
+    {
+        "id": "a663de792f1bfd45",
+        "type": "tcp request",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "server": "www.google.com",
+        "port": "80",
+        "out": "time",
+        "ret": "buffer",
+        "splitc": "1000",
+        "newline": "",
+        "trim": false,
+        "tls": "",
+        "x": 410,
+        "y": 240,
+        "wires": [
+            [
+                "0a1f0d22538a7a08"
+            ]
+        ]
+    },
+    {
+        "id": "2b9764bd2fa07c0c",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 140,
+        "wires": [
+            [
+                "b9bf6d822aee87eb"
+            ]
+        ]
+    },
+    {
+        "id": "0b9c23a42160f0cd",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "b9bf6d822aee87eb",
+        "type": "function",
+        "z": "77e01b9dc51bf8b3",
+        "name": "function 1",
+        "func": "msg.payload = \"GET / HTTP/1.1\\r\\n\\r\\nHost: www.google.com\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 140,
+        "wires": [
+            [
+                "a663de792f1bfd45"
+            ]
+        ]
+    },
+    {
+        "id": "0a1f0d22538a7a08",
+        "type": "function",
+        "z": "77e01b9dc51bf8b3",
+        "name": "function 2",
+        "func": "msg.payload = msg.payload.toString('utf8');\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 320,
+        "wires": [
+            [
+                "0b9c23a42160f0cd"
+            ]
+        ]
+    }
+]

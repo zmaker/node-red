@@ -1,0 +1,159 @@
+[
+    {
+        "id": "77e01b9dc51bf8b3",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "95d710139b5b4645",
+        "type": "inject",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 180,
+        "wires": [
+            [
+                "7da6c72104da435a"
+            ]
+        ]
+    },
+    {
+        "id": "7da6c72104da435a",
+        "type": "file in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "filename": "C:\\Users\\paolo\\Desktop\\dati.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 410,
+        "y": 180,
+        "wires": [
+            [
+                "3f5d5808c030eed6"
+            ]
+        ]
+    },
+    {
+        "id": "5aaf8371361fe695",
+        "type": "debug",
+        "z": "77e01b9dc51bf8b3",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "3f5d5808c030eed6",
+        "type": "csv",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "one",
+        "ret": "\\r\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 330,
+        "y": 260,
+        "wires": [
+            [
+                "9226b4c88b95894c"
+            ]
+        ]
+    },
+    {
+        "id": "9226b4c88b95894c",
+        "type": "switch",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "property": "payload.temperatura",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "20",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 550,
+        "y": 400,
+        "wires": [
+            [
+                "5aaf8371361fe695"
+            ]
+        ]
+    },
+    {
+        "id": "c172997048a2d6b3",
+        "type": "watch",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "files": "C:\\Users\\paolo\\Desktop\\dati.csv",
+        "recursive": "",
+        "x": 150,
+        "y": 400,
+        "wires": [
+            [
+                "85547fa7ec79cdea"
+            ]
+        ]
+    },
+    {
+        "id": "85547fa7ec79cdea",
+        "type": "file in",
+        "z": "77e01b9dc51bf8b3",
+        "name": "",
+        "filename": "payload",
+        "filenameType": "msg",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 260,
+        "y": 500,
+        "wires": [
+            [
+                "3f5d5808c030eed6"
+            ]
+        ]
+    }
+]
